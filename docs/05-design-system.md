@@ -84,5 +84,6 @@ ouro + nome em Archivo condensado. A mesma peça em `src/app/icon.svg` e nos
 
 Direção "a frase é o layout": o título "Perca peso, não músculo." ocupa a tela, e
 o controle de proteína do próprio app muda o peso (eixo `wght`) da palavra
-"músculo". Imagens: naturezas-mortas de domínio público/CC0 em `public/site/`
-(créditos no rodapé e em `public/site/credits.json`).
+"músculo". Imagens: só telas do próprio app desenhadas em HTML
+(`src/components/site/app-screens.tsx`, dados de exemplo) — nítidas em qualquer
+tela e sempre sobre o produto; as mesmas aparecem no login/cadastro.

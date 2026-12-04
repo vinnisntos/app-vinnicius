@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element -- imagens estáticas locais, já recortadas e comprimidas (CSP img-src 'self') */
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronDown, MessageCircle } from "lucide-react";
@@ -8,10 +7,11 @@ import { monthlyEquivalent, PLAN_IDS, PLANS } from "@/lib/modules/billing/plans"
 import { listPlans } from "@/lib/modules/billing/service";
 import { getAppSettings, getPublishedFaq } from "@/lib/modules/conta/repository";
 import { toPublicSettings } from "@/lib/api/mappers";
+import { DataScreen, HomeScreen, PhoneFrame, ProgressScreen, WordChip, WorkoutScreen } from "@/components/site/app-screens";
 import { HeroSentence, RevealController, Showcase, TrustSentence } from "@/components/site/landing-live";
 import { SiteStickyCta } from "@/components/site/site-sticky-cta";
 import { UtmCapture } from "@/components/site/utm-capture";
-import { MEDICATION_DISCLAIMER, type BillingPlan, type PlansResponse } from "@/types/database";
+import type { BillingPlan, PlansResponse } from "@/types/database";
 
 const title = "Começou a caneta? Não perca músculo junto com o peso";
 const description = "Registre aplicações, proteína, água e peso em um só lugar e leve tudo organizado para a consulta. Para quem faz tratamento para emagrecer com prescrição médica.";
@@ -55,41 +55,6 @@ const commitments = [
   "você exporta ou apaga tudo quando quiser",
 ];
 
-/** Tela real do app, desenhada com os mesmos valores da interface (dados de exemplo). */
-function PhoneScreen() {
-  return (
-    <div data-ui className="space-y-3 rounded-[1.75rem] bg-[#efeee6] p-4 text-left text-[#10241a]">
-      <div className="flex items-center justify-between px-1 pt-1">
-        <p className="font-display text-[1.3rem] leading-none">Bom dia, Lúcia</p>
-        <p className="text-xs font-medium text-[#354a3e]">qui, 12 mar</p>
-      </div>
-      <div className="rounded-2xl bg-[#fbfaf5] p-4 shadow-[0_12px_32px_-18px_rgb(16_36_26/0.25)]">{/* taste-skill-ignore: card real do app (data-ui) */}
-        <p className="text-xs font-semibold text-[#354a3e]">Proteína de hoje</p>
-        <div className="mt-1 flex items-center justify-between gap-3">
-          <p className="font-display tabular text-[1.6rem] leading-none text-[#1d6a3e]">Faltam 38 g</p>
-          <div className="flex size-14 items-center justify-center rounded-full" style={{ background: "conic-gradient(#4cb978 71%, #e5e5da 71% 100%)" }}>{/* taste-skill-ignore: anel de progresso real do app (data-ui) */}
-            <span className="tabular flex size-11 items-center justify-center rounded-full bg-[#fdfcf8] text-xs font-bold">71%</span>
-          </div>
-        </div>
-        <p className="tabular mt-1 text-xs text-[#354a3e]">92 de 130 g no dia</p>
-      </div>
-      <div className="rounded-2xl bg-[#133621] p-4 text-[#efe7c4]">
-        <p className="text-xs font-semibold text-[#f4d96c]">Agora</p>
-        <p className="mt-1 text-[0.95rem] font-bold leading-snug">Beber 250 ml — você está 500 ml atrás do ritmo</p>
-      </div>
-      <div className="rounded-2xl bg-[#fbfaf5] p-4">
-        <p className="text-xs font-semibold text-[#354a3e]">Aplicação registrada</p>
-        <dl className="mt-2 space-y-1.5 text-[0.8rem]">
-          {[["Data", "Quinta, 08:30"], ["Dose", "conforme prescrita"], ["Local", "Abdômen, lado direito"]].map(([term, value]) => (
-            <div key={term} className="flex justify-between gap-3"><dt className="text-[#56675c]">{term}</dt><dd className="text-right font-medium">{value}</dd></div>
-          ))}
-        </dl>
-        <p className="mt-2 text-[0.65rem] leading-snug text-[#56675c]">{MEDICATION_DISCLAIMER}</p>
-      </div>
-    </div>
-  );
-}
-
 function planLine(plan: BillingPlan) {
   if (plan.id === "fundador") {
     const seats = plan.seats_left === null ? "" : plan.seats_left === 0 ? " Esgotado." : plan.seats_left === 1 ? " Resta 1 vaga." : ` Restam ${plan.seats_left} vagas.`;
@@ -120,19 +85,14 @@ export default async function SitePage() {
     </section>
 
     {/* 2 · A tela do app em três distâncias */}
-    <Showcase phone={<PhoneScreen />} />
+    <Showcase phone={<HomeScreen />} />
 
     {/* 3 · Recursos: um parágrafo com imagens no lugar das palavras */}
     <section aria-labelledby="recursos-titulo" className="mx-auto max-w-[90rem] px-5 py-32 md:px-8 md:py-48">
       <h2 id="recursos-titulo" className="sr-only">O que o app faz</h2>
       <div data-reveal>
         <p className="max-w-[34ch] text-[clamp(1.5rem,2.6vw,2.25rem)] font-medium leading-[1.22] tracking-[-0.02em] text-[#f4d96c]">
-          Anote cada aplicação. Bata a proteína com peixe{" "}
-          <span className="word-picture"><img src="/site/peixe.jpg" alt="" width={1267} height={1074} loading="lazy" /></span>, ovos{" "}
-          <span className="word-picture"><img src="/site/ovos.jpg" alt="" width={1400} height={1154} loading="lazy" /></span>{" "}
-          e o que tiver no prato. Beba água{" "}
-          <span className="word-picture"><img src="/site/agua.jpg" alt="" width={1400} height={1041} loading="lazy" /></span>{" "}
-          até a meta.
+          Anote cada aplicação <WordChip>08:30</WordChip>, bata a proteína do dia <WordChip>+30 g</WordChip> e beba água até a meta <WordChip>2,5 L</WordChip>. O resto o app organiza para a consulta.
         </p>
         <div className="mt-16 flex flex-col gap-6 md:ml-[50%] md:mt-20">
           <p className="max-w-[44ch] text-[1.0625rem] leading-relaxed">Com menos apetite, o risco é comer de menos. O app mostra quanto falta, avisa quando o dia ficou curto de proteína e traz treinos de força, em casa ou na academia, para o peso que sai não ser músculo.</p>
@@ -141,13 +101,23 @@ export default async function SitePage() {
       </div>
     </section>
 
-    {/* 4 · A janela se abre: a mesa inteira */}
-    <figure className="relative mx-auto max-w-[90rem] px-5 md:px-8" data-reveal>
-      <div className="overflow-hidden rounded-[1.75rem]">
-        <img src="/site/mesa.jpg" alt="Pintura de uma mesa com repolho, couve-flor, cebolas, uma ave e uma jarra de estanho sobre toalha branca" width={1400} height={1138} loading="lazy" className="slow-drift aspect-[16/10] w-full object-cover md:aspect-[21/9]" />
+    {/* 4 · O app inteiro: três telas reais */}
+    <section aria-labelledby="telas-titulo" className="mx-auto max-w-[90rem] md:px-8" data-reveal>
+      <h2 id="telas-titulo" className="sr-only">Telas do app</h2>
+      <div className="flex snap-x snap-mandatory gap-5 overflow-x-auto px-5 pb-4 [scrollbar-width:none] md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0 md:pb-0">
+        {[
+          { screen: <HomeScreen />, caption: "Início: o que falta hoje e a próxima ação." },
+          { screen: <ProgressScreen />, caption: "Saúde: peso da semana e cada aplicação." },
+          { screen: <WorkoutScreen />, caption: "Força: treinos prontos para casa ou academia." },
+        ].map(({ screen, caption }, index) => (
+          <figure key={caption} className={`w-[78vw] max-w-[22rem] shrink-0 snap-center md:w-auto md:max-w-none ${index === 1 ? "md:translate-y-16" : ""}`}>
+            <PhoneFrame>{screen}</PhoneFrame>
+            <figcaption className="mt-4 text-[0.9375rem] text-[#e3d79f]">{caption}</figcaption>
+          </figure>
+        ))}
       </div>
-      <figcaption className="mt-3 text-[0.9375rem] text-[#e3d79f]">Adolphe-Félix Cals, natureza-morta, 1858. Comida de verdade é o que segura o músculo.</figcaption>
-    </figure>
+      <p className="mt-2 px-5 text-[0.8125rem] text-[#e3d79f] md:mt-20 md:px-0">Telas do app com dados de exemplo.</p>
+    </section>
 
     {/* 5 · Confiança: compromissos como uma frase */}
     <section aria-labelledby="confianca-titulo" className="mx-auto max-w-[90rem] px-5 py-32 md:px-8 md:py-48">
@@ -155,9 +125,7 @@ export default async function SitePage() {
       <div className="grid gap-12 md:grid-cols-12" data-reveal>
         <div className="md:col-span-8"><TrustSentence items={commitments} /></div>
         <div className="md:col-span-4 md:pt-2">
-          <div className="overflow-hidden rounded-[1.25rem]">
-            <img src="/site/pompeia.jpg" alt="Afresco de Pompeia com uma tigela de ovos, aves e uma jarra de bronze" width={1400} height={830} loading="lazy" className="aspect-[4/3] w-full object-cover" />
-          </div>
+          <PhoneFrame className="rounded-[1.75rem] p-2"><DataScreen /></PhoneFrame>
           <p className="mt-4 max-w-[38ch] text-[1.0625rem] leading-relaxed">Siga sempre a orientação do seu médico. O {APP_CONFIG.name} é uma ferramenta de registro e não substitui acompanhamento médico.</p>
         </div>
       </div>
@@ -190,10 +158,6 @@ export default async function SitePage() {
     <section id="perguntas" aria-labelledby="perguntas-titulo" className="mx-auto max-w-[90rem] px-5 py-32 md:px-8 md:py-48">
       <h2 id="perguntas-titulo" className="font-display text-[clamp(2.25rem,10vw,6.5rem)] text-[#f4d96c] md:text-[min(7vw,6.5rem)]">Perguntas de quem<br />está começando</h2>
       <div className="mt-16 grid gap-12 md:mt-20 md:grid-cols-12" data-reveal>
-      <figure className="md:col-span-3">
-        <div className="overflow-hidden rounded-[1.25rem]"><img src="/site/agua.jpg" alt="Fotografia antiga de uma tigela de vidro com água e ninfeias" width={1400} height={1041} loading="lazy" className="aspect-[3/4] w-full object-cover" /></div>
-        <figcaption className="mt-3 text-[0.9375rem] text-[#e3d79f]">Adolf de Meyer, 1903. Água conta: a meta do dia fica na tela inicial.</figcaption>
-      </figure>
       <div className="md:col-span-8 md:col-start-5">
         {faqs.map((faq) => (
           <details key={faq.id} className="faq-row group -mx-5 rounded-[1.25rem] px-5 py-5 transition-colors duration-300 open:bg-[#1a4429] md:-mx-6 md:px-6">
@@ -225,10 +189,7 @@ export default async function SitePage() {
         </nav>
       </div>
       <div className="mx-auto mt-auto w-full max-w-[90rem] pt-20">
-        <p className="max-w-[75ch] text-[0.8125rem] leading-relaxed">
-          Imagens: <a className="site-link" href="https://commons.wikimedia.org/wiki/File:Roger_Fry_-_Still_life-_jug_and_eggs_-_Google_Art_Project.jpg">“Still life: jug and eggs”</a>, Roger Fry, domínio público; <a className="site-link" href="https://commons.wikimedia.org/wiki/File:Still_Life-_Fish_MET_DP366788.jpg">“Still Life: Fish”</a>, William Merritt Chase, CC0; <a className="site-link" href="https://commons.wikimedia.org/w/index.php?curid=18884679">“Still life – glass bowl with water lilies”</a>, Adolf de Meyer, CC0; <a className="site-link" href="https://commons.wikimedia.org/wiki/File:Still_life_with_eggs,_birds_and_bronze_dishes,_Pompeii.jpg">natureza-morta com ovos, Pompeia</a>, domínio público; <a className="site-link" href="https://commons.wikimedia.org/w/index.php?curid=77818123">natureza-morta</a>, Adolphe-Félix Cals, CC0. Todas via Wikimedia Commons.
-        </p>
-        <div className="mt-4 flex flex-wrap justify-between gap-2 text-[0.8125rem]">
+        <div className="flex flex-wrap justify-between gap-2 text-[0.8125rem]">
           <span>Siga sempre a orientação do seu médico.</span>
           <span>© {new Date().getFullYear()} {APP_CONFIG.name}</span>
         </div>

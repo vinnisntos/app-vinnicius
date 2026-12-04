@@ -54,8 +54,8 @@ export function HeroSentence({ cta }: { cta: string }) {
       </h1>
 
       {/* Controles do próprio app, vivos, sobre a frase. */}
-      <div className="hero-after relative z-10 mt-8 grid gap-3 sm:grid-cols-2 lg:pointer-events-none lg:absolute lg:inset-0 lg:mt-0 lg:block">
-        <div data-ui className="pointer-events-auto rounded-[1.25rem] bg-[#1a4429] p-4 text-[#f4d96c] sm:col-span-2 lg:absolute lg:left-[2%] lg:top-[-8%] lg:w-[21rem] lg:-rotate-3 lg:shadow-[0_24px_60px_-24px_rgb(0_0_0/0.6)]">
+      <div className="hero-after relative z-10 mt-8 grid gap-3 sm:grid-cols-2 xl:pointer-events-none xl:absolute xl:inset-0 xl:mt-0 xl:block">
+        <div data-ui className="pointer-events-auto rounded-[1.25rem] bg-[#1a4429] p-4 text-[#f4d96c] sm:col-span-2 xl:absolute xl:bottom-[8%] xl:left-[1.5%] xl:w-[18rem] xl:-rotate-3 2xl:left-[3%] 2xl:w-[21rem] xl:shadow-[0_24px_60px_-24px_rgb(0_0_0/0.6)]">
           <div className="flex items-baseline justify-between gap-3">
             <label htmlFor="hero-protein" className="text-[0.9375rem] font-semibold">Proteína hoje</label>
             <output htmlFor="hero-protein" className="tabular text-[0.9375rem] font-semibold">{protein} / {PROTEIN_TARGET} g</output>
@@ -76,7 +76,7 @@ export function HeroSentence({ cta }: { cta: string }) {
           </p>
         </div>
 
-        <div data-ui className="pointer-events-auto flex items-center justify-between gap-3 rounded-[1.25rem] bg-[#1a4429] p-4 text-[#f4d96c] lg:absolute lg:bottom-[-4%] lg:left-[9%] lg:w-[17rem] lg:rotate-2 lg:shadow-[0_24px_60px_-24px_rgb(0_0_0/0.6)]">
+        <div data-ui className="pointer-events-auto flex items-center justify-between gap-3 rounded-[1.25rem] bg-[#1a4429] p-4 text-[#f4d96c] xl:absolute xl:bottom-[24%] xl:right-[2%] xl:w-[16rem] xl:rotate-2 2xl:right-[5%] 2xl:w-[17rem] xl:shadow-[0_24px_60px_-24px_rgb(0_0_0/0.6)]">
           <div>
             <p className="text-[0.9375rem] font-semibold">Água</p>
             <p className="tabular text-[0.9375rem] text-[#e3d79f]" aria-live="polite">{(water / 1000).toLocaleString("pt-BR", { minimumFractionDigits: 1 })} de 2,5 L</p>
@@ -90,7 +90,7 @@ export function HeroSentence({ cta }: { cta: string }) {
           </button>
         </div>
 
-        <div data-ui className="pointer-events-auto flex items-center justify-between gap-3 rounded-[1.25rem] bg-[#1a4429] p-4 text-[#f4d96c] lg:absolute lg:bottom-[2%] lg:right-[3%] lg:w-[19rem] lg:-rotate-2 lg:shadow-[0_24px_60px_-24px_rgb(0_0_0/0.6)]">
+        <div data-ui className="pointer-events-auto flex items-center justify-between gap-3 rounded-[1.25rem] bg-[#1a4429] p-4 text-[#f4d96c] xl:absolute xl:bottom-[4%] xl:right-[1.5%] xl:w-[17rem] xl:-rotate-2 2xl:right-[3%] 2xl:w-[19rem] xl:shadow-[0_24px_60px_-24px_rgb(0_0_0/0.6)]">
           <p id="hero-dose" className="text-[0.9375rem] font-semibold">Aplicação de hoje {logged ? "registrada" : "pendente"}</p>
           <button
             type="button"
