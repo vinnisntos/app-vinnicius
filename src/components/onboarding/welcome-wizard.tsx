@@ -76,7 +76,7 @@ function StepHeader({ icon, title, text }: { icon: ReactNode; title: string; tex
   return (
     <div className="mb-5">
       <div className="mb-3 flex size-12 items-center justify-center rounded-2xl bg-brand-soft text-brand-500" aria-hidden>{icon}</div>
-      <h1 className="text-2xl font-black tracking-tight">{title}</h1>
+      <h1 className="font-display text-[clamp(2.5rem,6vw,3.75rem)] text-foreground">{title}</h1>
       <p className="mt-1 text-sm text-text-secondary">{text}</p>
     </div>
   );

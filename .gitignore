@@ -40,3 +40,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Artefatos locais da skill de design (screenshots/inspeção)
+/.taste-skill/

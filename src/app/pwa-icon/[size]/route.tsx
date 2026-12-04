@@ -37,10 +37,10 @@ export async function GET(
         }}
       >
         <svg width={glyph} height={glyph} viewBox="0 0 24 24">
-          {!maskable && <rect width="24" height="24" rx="6" fill={APP_CONFIG.brandColor} />}
+          {!maskable && <rect width="24" height="24" rx="7" fill={APP_CONFIG.brandColor} />}
           <path
             d="M3.5 13h3.2l2-5.2L12 18l2.3-5h6.2"
-            stroke="#ffffff"
+            stroke="#F4D96C"
             strokeWidth="2"
             strokeLinecap="round"
             strokeLinejoin="round"

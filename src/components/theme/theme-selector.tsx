@@ -30,7 +30,7 @@ function chooseTheme(value: Theme) {
 
 export function ThemeSelector({ compact = false }: { compact?: boolean }) {
   const theme = useSyncExternalStore(subscribe, currentTheme, () => "sistema");
-  return <div role="group" aria-label="Tema" className={`inline-flex items-center gap-0.5 rounded-xl border border-glass-border bg-glass p-1 shadow-sm backdrop-blur-md ${compact ? "text-[11px]" : "text-xs"}`}>
-    {options.map(({ value, label, icon: Icon }) => <button key={value} type="button" aria-pressed={theme === value} onClick={() => chooseTheme(value)} className={`inline-flex min-h-10 items-center justify-center gap-1 rounded-lg px-2 font-semibold transition-colors ${theme === value ? "bg-brand-600 text-on-brand" : "text-text-secondary hover:bg-brand-soft hover:text-brand-strong"}`}><Icon className="size-4" aria-hidden /><span>{label}</span></button>)}
+  return <div role="group" aria-label="Tema" className={`flex w-full items-center gap-0.5 rounded-full bg-muted p-1 ${compact ? "text-xs" : "text-sm"}`}>
+    {options.map(({ value, label, icon: Icon }) => <button key={value} type="button" aria-pressed={theme === value} onClick={() => chooseTheme(value)} title={label} className={`inline-flex min-h-10 flex-1 items-center justify-center gap-1.5 rounded-full px-2.5 font-semibold transition-[background-color,color,box-shadow] duration-300 ease-premium ${theme === value ? "bg-surface-solid text-foreground shadow-card" : "text-text-secondary hover:text-foreground"}`}><Icon className="size-4" aria-hidden /><span className={compact ? "sr-only" : undefined}>{label}</span></button>)}
   </div>;
 }

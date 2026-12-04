@@ -66,7 +66,7 @@ function maskPhone(value: string) {
 
 function Section({ icon, title, children }: { icon: ReactNode; title: string; children: ReactNode }) {
   return (
-    <section className="rounded-2xl border border-glass-border bg-glass p-5 shadow-xl backdrop-blur-md">
+    <section className="rounded-2xl border border-glass-border bg-glass shadow-card p-5">
       <div className="mb-4 flex items-center gap-2">
         <span className="text-brand-500" aria-hidden>{icon}</span>
         <h2 className="font-semibold">{title}</h2>
@@ -241,7 +241,7 @@ export function AccountSettings() {
   return (
     <div className="mx-auto max-w-2xl space-y-5 pb-8">
       <header>
-        <h1 className="text-3xl font-black tracking-tight">Minha conta</h1>
+        <h1 className="font-display text-[clamp(2.5rem,6vw,3.75rem)] text-foreground">Minha conta</h1>
         <p className="mt-1 text-sm text-text-secondary">{me.profile.email}</p>
       </header>
 
@@ -416,7 +416,7 @@ export function AccountSettings() {
                 rows={2}
                 value={cancelNote}
                 onChange={(e) => setCancelNote(e.target.value)}
-                className="w-full rounded-xl border border-glass-border bg-glass p-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
+                className="w-full rounded-xl border border-glass-border bg-glass shadow-card p-3 text-sm outline-none focus-visible:ring-2 focus-visible:ring-brand-500"
               />
             ) : null}
           </div>

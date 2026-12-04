@@ -26,7 +26,7 @@ export default async function TreinosPage() {
   if (!plan) {
     return (
       <div className="flex flex-col gap-6">
-        <h1 className="text-2xl font-bold tracking-tighter">Treinos</h1>
+        <h1 className="font-display text-[clamp(2.5rem,6vw,3.75rem)] text-foreground">Treinos</h1>
         <Card>
           <CardContent className="flex flex-col items-center gap-3 py-16 text-center">
             <div className="flex size-12 items-center justify-center rounded-full bg-brand-soft text-brand-strong">
@@ -68,7 +68,7 @@ export default async function TreinosPage() {
   return (
     <div className="flex flex-col gap-6">
       <div className="flex items-center justify-between">
-        <h1 className="text-2xl font-bold tracking-tighter">Treinos</h1>
+        <h1 className="font-display text-[clamp(2.5rem,6vw,3.75rem)] text-foreground">Treinos</h1>
         <PlanSettingsDialog planId={plan.id} exercisesByDay={exercisesByDay} />
       </div>
 

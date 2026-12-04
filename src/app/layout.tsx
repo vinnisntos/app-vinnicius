@@ -1,14 +1,17 @@
 import type { Metadata, Viewport } from "next";
-import { JetBrains_Mono } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { cookies, headers } from "next/headers";
 import { ServiceWorkerRegister } from "@/components/pwa/service-worker-register";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { APP_CONFIG } from "@/lib/app-config";
 import "./globals.css";
 
-const jetbrainsMono = JetBrains_Mono({
-  variable: "--font-jetbrains-mono",
-  subsets: ["latin"],
+// Família única: texto normal e display condensado (eixo wdth 62–125).
+const archivo = Archivo({
+  variable: "--font-archivo",
+  subsets: ["latin", "latin-ext"],
+  axes: ["wdth"],
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -48,7 +51,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html
       lang="pt-BR"
-      className={`${theme === "escuro" ? "dark " : ""}${jetbrainsMono.variable} h-full antialiased`}
+      className={`${theme === "escuro" ? "dark " : ""}${archivo.variable} h-full antialiased`}
       data-theme-preference={theme}
       suppressHydrationWarning
     >

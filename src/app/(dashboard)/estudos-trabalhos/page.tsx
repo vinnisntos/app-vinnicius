@@ -16,7 +16,7 @@ export default async function EstudosTrabalhosPage() {
 
   return (
     <div className="flex flex-col gap-6">
-      <h1 className="text-2xl font-bold tracking-tighter">
+      <h1 className="font-display text-[clamp(2.5rem,6vw,3.75rem)] text-foreground">
         Estudos e Trabalhos
       </h1>
       <KanbanBoard initialColumns={columns} todayIso={todayIso} />

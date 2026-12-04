@@ -18,7 +18,7 @@ const REASON_LABEL: Record<CancelReason, string> = {
 function Step({ label, value, of }: { label: string; value: number; of?: number }) {
   const percent = of ? Math.round((value / of) * 100) : null;
   return (
-    <div className="rounded-2xl border border-glass-border bg-glass p-4">
+    <div className="rounded-2xl border border-glass-border bg-glass shadow-card p-4">
       <span className="block text-2xl font-black">{value}</span>
       <span className="text-xs text-text-secondary">{label}{percent !== null ? ` · ${percent}%` : ""}</span>
     </div>
@@ -44,7 +44,7 @@ export function FunnelPanel() {
   const reasonEntries = funnel ? (Object.entries(funnel.cancel_reasons) as [CancelReason, number][]) : [];
 
   return (
-    <section className="rounded-2xl border border-glass-border bg-glass p-4 shadow-xl backdrop-blur-md">
+    <section className="rounded-2xl border border-glass-border bg-glass shadow-card p-4">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div><h2 className="text-lg font-bold">Funil</h2><p className="text-xs text-text-secondary">Quem se cadastrou no período e até onde chegou.</p></div>
         <div className="flex gap-2">
@@ -69,7 +69,7 @@ export function FunnelPanel() {
             <Step label="Testes em andamento" value={funnel.trials_running} />
             <Step label="Testes encerrados sem assinar" value={funnel.trials_ended} />
             <Step label="Cancelamentos" value={funnel.canceled} />
-            <div className="rounded-2xl border border-glass-border bg-glass p-4">
+            <div className="rounded-2xl border border-glass-border bg-glass shadow-card p-4">
               <span className="block text-2xl font-black">{funnel.trial_conversion_pct === null ? "—" : `${funnel.trial_conversion_pct.toLocaleString("pt-BR")}%`}</span>
               <span className="text-xs text-text-secondary">Conversão do teste</span>
             </div>

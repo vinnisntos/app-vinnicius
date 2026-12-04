@@ -1,122 +1,88 @@
-# Design System
+# Design System — "Verde garrafa e ouro"
 
-Tokens extraídos diretamente do bundle publicado de **vinnisantos.com.br**
-(CSS compilado, Tailwind v4) para que `lifeos.vinnisantos.com.br` seja lido como
-o mesmo produto, não um app à parte. Fonte: `theme-color`/`color-scheme` do
-`<head>` e variáveis `@theme` do CSS de produção do site.
+Redesign de dez/2026. Substitui o sistema violeta anterior (extraído de
+vinnisantos.com.br): o violeta saturado com gradientes e vidro era a marca
+mais comum de interface gerada por IA. Todos os valores vivem em
+`src/app/globals.css` — trocar a paleta é editar tokens, não componentes.
 
 ## Personalidade
 
-Dark-mode nativo (não é um "dark mode opcional" — é a única identidade), tom
-técnico/dev-tool, tipografia grande e pesada nos títulos, superfícies "vidro"
-sutis sobre fundo quase-preto, acento violeta como única cor de marca. Nada de
-ilustração/foto — a UI é 100% tipografia + cor + espaço.
+Saúde séria, sem cara de clínica. Um chão verde-garrafa profundo, tinta de alto
+contraste e **um** acento: ouro no escuro (e no site), verde no claro. Tipografia
+grande e condensada nos títulos, texto calmo no corpo. Nada de gradiente, glow
+ou painel de vidro em superfícies que rolam.
 
 ## Cor
 
-| Token | Valor | Uso |
-|---|---|---|
-| `bg-base` | `#09090B` | fundo da página (único, sem variação por seção) |
-| `fg-base` | `#FFFFFF` | texto primário |
-| `surface` | `white / 5%` sobre `bg-base` | fundo de cards/painéis (`bg-white/5`) |
-| `surface-border` | `white / 10%` | borda de cards (`border-white/10`); `white/5%` para divisores mais discretos |
-| `accent-500` | `#A855F7` | cor de marca — links, ícones ativos, foco |
-| `accent-600` | `#9333EA` | botão primário (fundo) |
-| `accent-400` | `#C084FC` | hover/estado claro do acento, texto de destaque sobre fundo escuro |
-| `accent-900` | violeta bem escuro (`oklch(38.1% .176 304.987)`) | fim de gradientes decorativos |
-| `success-500` | verde (`oklch(72.3% .219 149.579)`) | estados positivos (meta batida, saldo positivo) |
-| `danger-500` | vermelho (`oklch(63.7% .237 25.331)`) | erros de formulário, saldo negativo, atraso |
-| `neutral-400/500/600/700` | cinza-azulado (`oklch`, escala "gray" do Tailwind) | texto secundário, placeholders, ícones inativos |
+| Token | Claro | Escuro | Uso |
+|---|---|---|---|
+| `--background` | `#efeee6` papel quente | `#0b1d13` verde quase preto | chão da página |
+| `--foreground` | `#10241a` | `#f2eedb` | texto principal |
+| `--glass` (card) | `#fbfaf5` | `#11291b` | superfície de card — degrau de tom, sólido |
+| `--surface-muted` | `#e5e5da` | `#08170f` | sidebar, trilhos, moldura externa |
+| `--island` | `#133621` | `#1c3f29` | foco da tela: card "Agora", barra de navegação mobile |
+| `--primary` | `#1a4a2e` verde | `#f4d96c` ouro | botão primário, item ativo, foco |
+| `--gold` | `#e3bf4b` | `#f4d96c` | acento de marca |
+| `--success-500` | `#4cb978` | `#62cc8e` | ação rápida (água, registrar), metas batidas |
 
-Regra de uso: cor sólida (`accent-600`/`success-500`/`danger-500`) só em
-elementos de ação ou status pontual (botão, badge, ícone). Fundos de área nunca
-usam cor sólida — usam a mesma cor em opacidade baixa (5–10%) sobre `bg-base`,
-como o site faz (`bg-purple-600/10`, `bg-green-500/5`, `bg-red-500/5`). Isso é o
-que dá o efeito "vidro" sem recorrer a blur pesado em todo elemento.
+Regras: uma cor de acento por tela. Superfícies se separam por degrau de tom e
+sombra tingida (`--shadow-card`), não por bordas fortes. Sombra flutuante
+(`--shadow-float`) só no que flutua de verdade: ilha de navegação, barra de ação,
+sheets e diálogos. O site público (`.site-shell`) é sempre verde `#133621` com
+tinta ouro `#f4d96c`, independente do tema do app.
 
 ## Tipografia
 
-- **Fonte de UI:** stack de sistema (`ui-sans-serif, system-ui, -apple-system,
-  "Segoe UI", Roboto, sans-serif`) — sem Google Fonts, sem custo de carregamento,
-  igual ao site.
-- **Fonte mono:** `"JetBrains Mono", "Fira Code", "Cascadia Code", monospace` —
-  reservada para dado numérico denso e "técnico": valores monetários em tabelas,
-  séries/reps/carga no tracker de treino, contagem regressiva/timestamps. Não usar
-  em corpo de texto normal.
-- **Escala:** `text-sm` (0.875rem) corpo/rótulos, `text-base` texto padrão,
-  `text-2xl`–`text-4xl` títulos de seção/card, `text-5xl`+ reservado para o
-  cabeçalho do Dashboard (saudação do dia) — não usar tamanhos grandes em telas
-  de módulo, são para o "hero" do dashboard.
-- **Peso:** `font-semibold`/`font-bold` em títulos, `font-black` só em números
-  de destaque (ex. saldo do mês, kcal restantes). Corpo sempre `font-normal`.
-  Rótulos pequenos em maiúsculas usam `tracking-widest` (ex. "TREINO DE HOJE").
-- **Tracking:** títulos grandes usam `tracking-tighter` (aperta o letreiro,
-  efeito "display" do site); texto normal não tem tracking customizado.
+- **Família única: Archivo** (`next/font/google`, eixo `wdth` 62–125). Corpo em
+  largura normal; títulos com `.font-display` = largura 62%, peso 800, caixa
+  alta, entrelinha 0.9. Mesma ossatura no texto e no display.
+- **Sem monoespaçada.** Números usam algarismos tabulares (`.tabular`; o utilitário
+  `font-mono` também aponta para Archivo com `tabular-nums`).
+- Títulos de página: `font-display text-[clamp(2.5rem,6vw,3.75rem)]`. Saudação do
+  dashboard e número de destaque (proteína/calorias) também em display.
+- `text-wrap: balance` em títulos e `pretty` em parágrafos (global).
 
-## Espaço, raio, sombra
+## Espaço, raio, movimento
 
-- **Raio:** `rounded-lg` (8px) para cards/inputs/botões; `rounded-sm` (4px) para
-  badges/tags pequenas; `rounded-full` para avatares e pills de status.
-- **Borda:** 1px, sempre em opacidade baixa de branco ou da cor semântica
-  (`border-white/10` neutro, `border-purple-500/30` em foco/seleção,
-  `border-green-500/30`/`border-red-500/30` em banners de status).
-- **Sombra "glow":** halo suave na cor de acento atrás de elementos primários
-  (botão primário, card em destaque), `box-shadow` colorido e desfocado
-  (`0 0 24px rgb(139 92 246 / 0.3)` como referência) — usar com moderação, 1-2
-  elementos por tela, nunca em todos os cards.
-- **Grade de fundo:** o Dashboard pode reaproveisar o padrão sutil de grade
-  pontilhada (`background-size: 40px 40px`) atrás do cabeçalho, como textura de
-  fundo — decorativo, nunca atrás de texto de leitura longa.
-- **Foco acessível:** todo elemento interativo tem `ring` visível em
-  `accent-500` a 20% de opacidade no `:focus-visible` — nunca remover outline
-  sem substituir.
+- `--radius: .75rem`; cards `rounded-2xl` (~1.3rem), focos `rounded-[1.75rem]`,
+  badges quase quadrados (`rounded-md`). Botões sempre em pílula (`rounded-full`).
+- Easing: `ease-premium` (`cubic-bezier(.32,.72,0,1)`) em interações,
+  `ease-out-expo` em entradas e barras de progresso. Só `transform`/`opacity`.
+- Botões encolhem ao toque (`active:scale-[0.97]`). Entradas de seção com
+  `.rise-in` + `.rise-in-1..5` (escalonadas, uma vez). Tudo respeita
+  `prefers-reduced-motion`.
+- Grão de filme fixo e sutil no chão do app (`.app-ambient::before`).
+- Ícones Lucide com traço 1.75 (global em `svg.lucide`).
 
-## Componentes base (shadcn/ui, tema aplicado)
+## Componentes base (shadcn/ui re-temado)
 
-Usar shadcn/ui como base (Radix por baixo — acessibilidade de teclado/ARIA já
-resolvida) e re-temear via tokens acima, não recriar componentes do zero:
-
-- **Button:** `primary` (fundo `accent-600`, glow sutil, texto branco),
-  `secondary` (`surface` + `surface-border`, sem glow), `ghost` (transparente,
-  hover `bg-white/5`), `destructive` (`danger-500`, só para exclusão).
-- **Card:** `bg-white/5`, `border border-white/10`, `rounded-lg`, `p-4`/`p-6`.
-  É a unidade visual repetida em todos os módulos (um card de refeição, um
-  card de cartão do Kanban, um card de resumo financeiro).
-- **Input/Select/Checkbox:** fundo `bg-white/5`, borda `border-white/10`,
-  foco muda borda para `accent-500/50` + ring. Erro de validação muda borda
-  para `danger-500/50` e mostra mensagem em `text-red-400 text-sm` abaixo.
-- **Badge:** `rounded-sm`, cor semântica em opacidade baixa de fundo + texto
-  sólido da mesma cor (ex. categoria "Faculdade" vs. "Estágio" vs. "Projeto
-  Pessoal" no Kanban usam 3 cores neutras/acento distintas, não semânticas).
-- **Progress (água, calorias, meta do mês):** barra fina, trilho `bg-white/5`,
-  preenchimento `accent-500`; quando a meta é "não ultrapassar" (ex. calorias),
-  preenchimento vira `danger-500` ao passar de 100%.
+- **Button:** pílula; `default` h-10, `lg` h-12, `icon` 40px. Primário com sombra
+  tingida da própria cor.
+- **Card:** `rounded-2xl bg-card shadow-card ring-1 ring-glass-border`, padding 20px.
+- **Input:** h-11, `rounded-xl`, fundo `--input`, foco com anel suave da marca.
+- **Progress:** trilho 8px, preenchimento animado.
+- **Sheet/Dialog:** scrim translúcido com blur; sheet inferior com cantos de 28px
+  e, no desktop, centralizado com largura máxima.
+- `.bezel` / `.bezel-core`: moldura dupla (bandeja + núcleo) para blocos de destaque.
 
 ## Marca
 
-`src/components/layout/logo.tsx` — marca própria do app (`LogoMark` +
-`Logo`): quadrado `brand-600` com um pulso de ECG em branco, mesma peça
-reaproveitada como favicon (`src/app/icon.svg`). Só forma geométrica e cor
-sólida, sem ilustração — a mesma regra da seção Personalidade.
+`src/components/layout/logo.tsx`: quadrado verde-garrafa com o pulso (ECG) em
+ouro + nome em Archivo condensado. A mesma peça em `src/app/icon.svg` e nos
+ícones PWA (`src/app/pwa-icon/[size]`).
 
 ## Layout
 
-- Container principal `max-w-7xl` (80rem) centralizado, como o site.
-- Sidebar de navegação fixa em desktop (ícone + label dos 5 módulos + logout),
-  colapsa para bottom-tab-bar ou drawer em mobile (`md:` como breakpoint de
-  corte, igual ao site: `md:flex`/`md:hidden`).
-- Todo módulo segue o mesmo esqueleto de página: cabeçalho (`h1` + ação
-  primária à direita) → grid de cards de resumo → conteúdo detalhado
-  (tabela/lista/board) abaixo. Consistência de esqueleto > liberdade por
-  módulo — usuário não deve reaprender a UI a cada seção.
+- Desktop: sidebar fixa (`w-64`, fundo `--surface-muted`), módulos principais e
+  secundários separados por espaço; item ativo = card claro com marcador.
+  Conteúdo em `max-w-6xl`.
+- Mobile: cabeçalho simples + **ilha** de navegação flutuante verde (item ativo
+  em ouro) e barra de ação acima dela.
+- Link "Pular para o conteúdo" no app e no site.
 
-## Responsividade e states
+## Site público (`/site`)
 
-- Mobile-first; breakpoints do Tailwind padrão (`sm` 40rem, `md` 48rem, `lg`
-  64rem), coerente com o que o site já usa.
-- Todo card com dado assíncrono tem 3 estados desenhados: carregando
-  (skeleton `bg-white/5 animate-pulse`), vazio (mensagem + call-to-action,
-  nunca uma tabela em branco), erro (banner `bg-red-500/5 border-red-500/30`
-  com ação de retry).
-- Transições `duration-150`/`duration-200` (o site usa 150-300ms) em hover/foco;
-  nada de animação decorativa que atrase a leitura de dado.
+Direção "a frase é o layout": o título "Perca peso, não músculo." ocupa a tela, e
+o controle de proteína do próprio app muda o peso (eixo `wght`) da palavra
+"músculo". Imagens: naturezas-mortas de domínio público/CC0 em `public/site/`
+(créditos no rodapé e em `public/site/credits.json`).
