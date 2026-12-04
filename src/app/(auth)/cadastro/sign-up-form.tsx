@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState, useState } from "react";
+import { useActionState, useEffect, useRef, useState } from "react";
 import { LoaderCircle, UserPlus } from "lucide-react";
 import { AuthFeedback, FieldErrors } from "@/components/auth/auth-feedback";
 import { Button } from "@/components/ui/button";
@@ -10,6 +10,7 @@ import { Label } from "@/components/ui/label";
 import Link from "next/link";
 import { UtmFields } from "@/components/site/utm-capture";
 import { signUp, type AuthFormState } from "@/lib/auth/actions";
+import { ELAPSED_FIELD, HONEYPOT_FIELD } from "@/lib/auth/bot-guard";
 import { HEALTH_CONSENT_TEXT, type MedicationStatus } from "@/types/database";
 
 const MEDICATION_OPTIONS: { value: MedicationStatus; label: string }[] = [
@@ -21,6 +22,10 @@ const MEDICATION_OPTIONS: { value: MedicationStatus; label: string }[] = [
 export function SignUpForm() {
   const [state, action, pending] = useActionState(signUp, undefined as AuthFormState);
   const [phone, setPhone] = useState("");
+  // Tempo de preenchimento medido no navegador (anti-robô; ver lib/auth/bot-guard).
+  const startedAt = useRef(0);
+  const elapsed = useRef<HTMLInputElement>(null);
+  useEffect(() => { startedAt.current = performance.now(); }, []);
   const maskPhone = (value: string) => {
     const digits = value.replace(/\D/g, "").slice(0, 11);
     if (digits.length <= 2) return digits;
@@ -28,7 +33,15 @@ export function SignUpForm() {
     if (digits.length <= 10) return `(${digits.slice(0, 2)}) ${digits.slice(2, 6)}-${digits.slice(6)}`;
     return `(${digits.slice(0, 2)}) ${digits.slice(2, 7)}-${digits.slice(7)}`;
   };
-  return <form action={action} className="space-y-4">
+  const stamp = () => { if (elapsed.current) elapsed.current.value = String(Math.round(performance.now() - startedAt.current)); };
+  // Só interação real (isTrusted) carimba o tempo: script que preenche e envia sozinho deixa o campo vazio.
+  return <form action={action} onInput={(event) => { if (event.nativeEvent.isTrusted) stamp(); }} className="space-y-4">
+    {/* Honeypot: invisível para pessoas e leitores de tela; robôs preenchem. */}
+    <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+      <label htmlFor={HONEYPOT_FIELD}>Site</label>
+      <input id={HONEYPOT_FIELD} name={HONEYPOT_FIELD} type="text" tabIndex={-1} autoComplete="off" defaultValue="" />
+    </div>
+    <input ref={elapsed} type="hidden" name={ELAPSED_FIELD} defaultValue="" />
     <div className="space-y-2"><Label htmlFor="full_name">Nome completo</Label><Input id="full_name" name="full_name" autoComplete="name" required className="h-12" aria-invalid={!!state?.fields?.full_name} /><FieldErrors errors={state?.fields?.full_name} /></div>
     <div className="space-y-2"><Label htmlFor="signup-email">E-mail</Label><Input id="signup-email" name="email" type="email" autoComplete="email" required className="h-12" aria-invalid={!!state?.fields?.email} /><FieldErrors errors={state?.fields?.email} /></div>
     <div className="space-y-2"><Label htmlFor="phone">Celular <span className="text-text-tertiary">(opcional)</span></Label><Input id="phone" name="phone" type="tel" inputMode="tel" autoComplete="tel" className="h-12" placeholder="(11) 99999-9999" value={phone} onChange={(event) => setPhone(maskPhone(event.target.value))} aria-invalid={!!state?.fields?.phone} /><FieldErrors errors={state?.fields?.phone} /></div>

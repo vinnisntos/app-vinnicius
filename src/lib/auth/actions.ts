@@ -6,6 +6,7 @@ import { headers } from "next/headers";
 import { redirect } from "next/navigation";
 import { z } from "zod";
 import { createClient } from "@/lib/supabase/server";
+import { checkBotSignals, ELAPSED_FIELD, HONEYPOT_FIELD, isDisposableEmail } from "./bot-guard";
 import {
   requestPasswordResetSchema,
   signUpSchema,
@@ -44,7 +45,17 @@ export async function signOut() {
  * E-mail de confirmação obrigatório (config do projeto Supabase) — o link
  * volta em /auth/confirm.
  */
+const SIGNUP_SUCCESS = "Enviamos um link de confirmação para o seu e-mail.";
+
 export async function signUp(_prev: AuthFormState, formData: FormData): Promise<AuthFormState> {
+  // Robô: responde igual a um cadastro real (não ensina o que o barrou) e
+  // não chama o Supabase — nada de perfil, trial ou e-mail enviado.
+  const verdict = checkBotSignals(formData.get(HONEYPOT_FIELD), formData.get(ELAPSED_FIELD));
+  if (verdict.bot) {
+    console.warn("[auth] signUp bloqueado", verdict.reason);
+    return { success: SIGNUP_SUCCESS };
+  }
+
   const parsed = signUpSchema.safeParse(formToObject(formData));
   if (!parsed.success) {
     return {
@@ -54,6 +65,11 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
   }
 
   const { full_name, email, phone, password, medication_status } = parsed.data;
+  if (isDisposableEmail(email)) {
+    console.warn("[auth] signUp bloqueado", "disposable_email", email.split("@")[1]);
+    const message = "Use um e-mail pessoal ou do trabalho. E-mails temporários não são aceitos.";
+    return { error: message, fields: { email: [message] } };
+  }
   const utm = Object.fromEntries(
     (["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"] as const)
       .filter((key) => parsed.data[key])
@@ -94,7 +110,7 @@ export async function signUp(_prev: AuthFormState, formData: FormData): Promise<
     });
   }
 
-  return { success: "Enviamos um link de confirmação para o seu e-mail." };
+  return { success: SIGNUP_SUCCESS };
 }
 
 /** Sempre a mesma resposta — não revela se o e-mail tem conta. */
